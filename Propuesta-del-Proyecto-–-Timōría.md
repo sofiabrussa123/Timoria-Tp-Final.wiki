@@ -1,8 +1,7 @@
 # Propuesta del Proyecto – Timōría
 
 ## Integrantes
-- Sofía Brussa  
-- Juan Ferrando  
+- Sofía Brussa   
 - Enzo Stigliano  
 
 **Curso:** 6to 2da  
