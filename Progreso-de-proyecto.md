@@ -1,77 +1,89 @@
-# Preentrega Nº2 – Informe de Progreso
+# 📌 Preentrega Nº2 – Informe de Progreso
 
-Durante el desarrollo de la segunda preentrega, nos enfrentamos a un problema importante relacionado con la importación de nuestro proyecto en Eclipse. A pesar de múltiples intentos de resolución, no pudimos solucionar el error de forma directa mediante el entorno de desarrollo, por lo que decidimos intervenir desde la consola para diagnosticar el problema con mayor precisión.
+---
 
-## Diagnóstico del Problema
+## 🖼️ Diseño de Pantallas
 
-Junto con mi compañero, Stigliano, detectamos que el error provenía de una dependencia incluida al momento de la creación del proyecto. Inicialmente, al intentar acceder a la página correspondiente a dicha dependencia, el sitio (`https://s01.oss.sonatype.org/`) arrojaba un error 504 indicando que estaba caído. Posteriormente, dejó de cargar por completo.
+Para comenzar con el sistema de pantallas, elegimos como fondo principal una **imagen con estética de cueva**, que establece la ambientación inicial.
 
-Como primer intento de solución, se modificó la versión de la dependencia, lo que permitió que el proyecto volviera a compilarse y mostrarse como ejecutable. Sin embargo, durante la ejecución, la aplicación fallaba y no funcionaba correctamente.
+### 🚪 Pantalla de Inicio
 
-## Decisión Técnica
-
-Dado que los errores persistían, optamos por reconstruir el proyecto desde cero utilizando el generador de proyectos de **LibGDX**. Durante este proceso, identificamos que varias librerías externas también generaban conflictos. Dado que muchas de ellas no eran esenciales en esta etapa inicial del desarrollo, decidimos eliminar las dependencias de terceros que ocasionaban errores.
-
-Nos quedamos únicamente con aquellas librerías que consideramos imprescindibles o que proyectamos utilizar en el corto o mediano plazo.
-
-## Librería Conflictiva
-
-**Versión con error:** `gdx-websockets:common:1.9.10.3`
-
-**Versión alternativa:** `gdx-websockets:common:1.9.10.2`
-
-
-No obstante, incluso tras este cambio, la librería seguía generando problemas de compatibilidad y ejecución, por lo cual fue descartada en esta segunda instancia del proyecto.
-
-## Diseño de Pantallas – Preentrega
-
-Para comenzar a trabajar con el sistema de pantallas, elegimos como fondo principal una **imagen con estilo de cueva**, la cual nos permite establecer una ambientación inicial adecuada al juego.
-
-### Pantalla de Inicio (Carga)
-
-La primera pantalla que verá el usuario al iniciar el juego será una **pantalla de carga**, que además funcionará como **menú principal**. Este menú incluirá, como mínimo, dos botones:
+Funciona como pantalla de carga y menú principal. Incluye dos botones básicos:
 
 - **Jugar**
 - **Salir**
 
-Estos elementos nos permiten comenzar a trabajar con la navegación básica entre pantallas.
+Este setup permite empezar con la navegación entre pantallas.
 
-### Nivel Inicial (Tutorial)
+### 🎓 Nivel Inicial (Tutorial)
 
-Al presionar **"Jugar"**, se accederá a un único nivel disponible en esta etapa del desarrollo. La intención es que este nivel actúe como un **tutorial interactivo**, incorporando textos o carteles superpuestos que indiquen al jugador cómo controlar al personaje.
+Al presionar **"Jugar"**, se carga un único nivel simple. Su propósito es que el jugador explore libremente los movimientos y mecánicas disponibles sin riesgo de frustración, anticipando futuras ampliaciones.
 
-Por ejemplo, se mostrarán instrucciones simples como:
+### 🎮 Menú In-Game
 
-- `"Usá las teclas de flecha para moverte"`  
-- `"Presioná espacio para saltar"`
-
-Esto facilitará que cualquier persona pueda entender la mecánica del juego sin necesidad de instrucciones externas.
-
-### Menú In-Game
-
-Durante la partida, al presionar la tecla `ESC` (u otra que definamos), se desplegará un **menú contextual** que ofrecerá las siguientes opciones:
+Al presionar `ESC` (o `"P"`), se despliega un menú contextual con opciones:
 
 - **Reiniciar nivel**
+- **Mostrar instrucciones**
 - **Salir al menú principal**
 
-Este menú servirá para brindar control al jugador sin necesidad de reiniciar el juego por completo.
+Esto permite al jugador mantener control sin reiniciar el juego completo.
 
-### Pantalla de Muerte
+[Instrucciones que aparecen tanto en el menu de pausa como en el de inicio]
+<img width="1920" height="1080" alt="fgdfd (1)" src="https://github.com/user-attachments/assets/3d74c90c-63e0-4bb7-ac28-b5334638169c" />
 
-En caso de que el jugador muera dentro del nivel, se mostrará una **pantalla de muerte** con otra imagen distinta. Esta incluirá:
+### ☠️ Pantalla de Muerte
 
-- Una **frase personalizada** (por ejemplo: `"Caíste, pero el vacío aún te llama."`, `"Un susurro apagó tu llama."`)
-- Dos botones:
-  - **Reiniciar nivel**
-  - **Volver al menú principal**
+Al morir, se muestra una pantalla con otra imagen y frases personalizadas como:
 
-Este flujo asegura una experiencia de usuario continua y clara, permitiendo reintentos rápidos o la salida al inicio sin frustración.
+> “Caíste, pero el vacío aún te llama.”  
+> “Un susurro apagó tu llama.”
+
+Incluye botones de control:
+
+- **Reiniciar nivel**
+- **Silenciar/activar música**
+- **Volver al menú principal**
+
+Este flujo asegura continuidad y evita frustraciones.
 
 ---
 
-Con esto, buscamos establecer una estructura básica de navegación que pueda expandirse en próximas entregas.
+## 🧠 Diseño de Mecánicas
 
-### Ejemplo de fondo para el inicio
-<img width="647" height="408" alt="image" src="https://github.com/user-attachments/assets/6c1ff91f-3ba2-4dc2-a683-426685c1cebf" />
+El jugador se mueve con **A/D** y salta con **W**. Las animaciones acompañan cada acción. La cámara sigue al jugador suavemente, reforzando la inmersión. Las hitboxes están diseñadas cuidadosamente para evitar colisiones erróneas.
 
+Los enemigos detectan al jugador, lo persiguen y atacan de forma reactiva. El sistema de botones permite interacciones claras. La condición de victoria está definida sin ambigüedades.
 
+---
+
+## 🎨 Entorno y Estética
+
+Se integraron fondos personalizados para el nivel y el menú de inicio. Los `Viewports` aseguran proporciones correctas en todas las resoluciones. Las plataformas están ubicadas tanto por desafío como por estética.
+
+![Fondo](https://github.com/user-attachments/assets/d8fb3750-48da-4de5-9be0-1ef2ae679d88)
+![FondoNivel1](https://github.com/user-attachments/assets/15aee5c0-109b-4d5f-a15b-bd3694fd8907)
+---
+
+## 🧭 Navegación entre Pantallas
+
+El sistema garantiza navegación reversible entre:
+
+- Menú principal
+- Pantalla de instrucciones
+- Menú de pausa
+- Pantalla de muerte
+
+Cada pantalla conserva el contexto de retorno, evitando cortes en la experiencia.
+
+---
+
+## 🔊 Sonido e Interacción
+
+La música de fondo acompaña sin saturar. Los efectos de sonido enfatizan momentos clave como el daño. Los menús permiten activar o desactivar música y efectos, dando control al jugador.
+
+---
+
+## ⚙️ Control del Sistema
+
+La implementación del `InputProcessor` permite un control quirúrgico del input. No hay interferencias ni glitches al cambiar de pantalla, pausar o morir. Se asegura la restauración perfecta del estado de juego.
